@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+  <g stroke="#e9232d" stroke-width="3" stroke-linecap="round" opacity=".78">
+    <path d="M176 159 132 98"/>
+    <path d="m264 159 44-61"/>
+    <path d="M291 220h43"/>
+    <path d="m264 281 44 61"/>
+    <path d="m176 281-44 61"/>
+    <path d="M149 220h-43"/>
+  </g>
+  <circle cx="220" cy="220" r="92" stroke="#e9232d" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="4 7"/>
+</svg>

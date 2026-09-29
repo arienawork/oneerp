@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" role="img" aria-labelledby="title">
+  <title id="title">OneERP — Manage Your Business With Us</title>
+  <g transform="translate(15 10)" fill="#1e1e1e">
+    <text x="10" y="148" font-family="Montserrat, Arial, sans-serif" font-size="132" font-weight="700" letter-spacing="-2.5">One<tspan font-weight="900">ERP</tspan></text>
+    <text x="408" y="202" text-anchor="end" font-family="cursive" font-size="28" font-weight="700" letter-spacing="2">MANAGE YOUR</text>
+    <text x="408" y="238" text-anchor="end" font-family="cursive" font-size="28" font-weight="700" letter-spacing="2">BUSINESS WITH US</text>
+  </g>
+  <g transform="translate(635 18)" fill="#e51c24">
+    <path d="M52 192 18 10l64 18-24 162z"/><path d="m60 194 32-156 56 36-82 123z"/><path d="m68 200 90-114 40 48-126 70z"/><path d="m73 207 130-59 22 54-151 10z"/><path d="m73 215 149-1-2 46-150-41z"/><path d="m68 222 142 46-26 40-120-83z"/><path d="m61 226 113 88-41 26-78-113z"/><path d="m51 227 71 115-40 11-37-127z"/><path d="m42 225 28 125-35-2 1-126z"/><path d="m35 220 7 118-26-12 12-110z"/><path d="m28 214 2 91-17-20 9-77z"/>
+  </g>
+</svg>
