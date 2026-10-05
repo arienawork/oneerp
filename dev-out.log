@@ -1,0 +1,41 @@
+
+> oneerp-malaysia-redesign@0.1.0 dev
+> next dev --turbopack --port 3001
+
+   ▲ Next.js 15.5.21 (Turbopack)
+   - Local:        http://localhost:3001
+   - Network:      http://172.20.190.132:3001
+
+ ✓ Starting...
+Creating turbopack project { dir: 'C:\\Users\\User\\Desktop\\Website\\Oneerp', testMode: true }
+ ✓ Ready in 2s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.8s
+ GET / 200 in 4854ms
+ GET / 200 in 713ms
+ GET / 200 in 469ms
+ ○ Compiling /solutions/[slug] ...
+ ✓ Compiled /solutions/[slug] in 770ms
+ GET /solutions/manufacturing-erp-solution 200 in 2626ms
+ GET /solutions/manufacturing-erp-solution 200 in 350ms
+ GET /solutions/agriculture-erp-solution 200 in 379ms
+ GET /solutions/agriculture-erp-solution 200 in 583ms
+ GET /solutions/healthcare-erp-solution 200 in 799ms
+ GET /solutions/healthcare-erp-solution 200 in 396ms
+ GET / 200 in 1137ms
+ GET /solutions/healthcare-erp-solution 200 in 542ms
+ GET / 200 in 1060ms
+ GET / 200 in 788ms
+ ○ Compiling /modules ...
+ ✓ Compiled /modules in 2.3s
+ GET /modules 200 in 2721ms
+ GET / 200 in 1439ms
+ ✓ Compiled in 465ms
+ ✓ Compiled in 201ms
+ GET / 200 in 829ms
+ GET / 200 in 394ms
+ ○ Compiling /module ...
+ ✓ Compiled /module in 993ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 6.4s
+[?25h

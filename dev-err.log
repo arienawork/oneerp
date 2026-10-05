@@ -1,0 +1,30 @@
+ ⨯ [Error: ENOENT: no such file or directory, open 'C:\Users\User\Desktop\Website\Oneerp\.next\static\development\_buildManifest.js.tmp.pu5vz7415z'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\User\\Desktop\\Website\\Oneerp\\.next\\static\\development\\_buildManifest.js.tmp.pu5vz7415z'
+}
+ ⨯ [Error: ENOENT: no such file or directory, open 'C:\Users\User\Desktop\Website\Oneerp\.next\static\development\_buildManifest.js.tmp.ob4zbusf75'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\User\\Desktop\\Website\\Oneerp\\.next\\static\\development\\_buildManifest.js.tmp.ob4zbusf75'
+}
+[Error: ENOENT: no such file or directory, open 'C:\Users\User\Desktop\Website\Oneerp\.next\static\development\_buildManifest.js.tmp.pu5vz7415z'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\User\\Desktop\\Website\\Oneerp\\.next\\static\\development\\_buildManifest.js.tmp.pu5vz7415z'
+}
+ ⨯ [Error: ENOENT: no such file or directory, open 'C:\Users\User\Desktop\Website\Oneerp\.next\static\development\_buildManifest.js.tmp.qfh5x2sqidn'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\User\\Desktop\\Website\\Oneerp\\.next\\static\\development\\_buildManifest.js.tmp.qfh5x2sqidn'
+}
+[Error: ENOENT: no such file or directory, open 'C:\Users\User\Desktop\Website\Oneerp\.next\static\development\_buildManifest.js.tmp.u5u13hypoxd'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\User\\Desktop\\Website\\Oneerp\\.next\\static\\development\\_buildManifest.js.tmp.u5u13hypoxd'
+}
