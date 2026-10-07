@@ -1,0 +1,26 @@
+
+> oneerp-malaysia-redesign@0.1.0 dev
+> next dev --turbopack --port 3001
+
+   ▲ Next.js 15.5.21 (Turbopack)
+   - Local:        http://localhost:3001
+   - Network:      http://172.20.190.132:3001
+
+ ✓ Starting...
+Creating turbopack project { dir: 'C:\\Users\\User\\Desktop\\Website\\Oneerp', testMode: true }
+ ✓ Ready in 2.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 7.6s
+ GET / 200 in 8536ms
+ GET / 200 in 282ms
+ GET / 200 in 815ms
+ GET / 200 in 398ms
+ GET / 200 in 475ms
+ GET / 200 in 479ms
+ GET / 200 in 538ms
+ GET / 200 in 258ms
+ ✓ Compiled in 1265ms
+ ✓ Compiled in 1594ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 5s
+[?25h

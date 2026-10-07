@@ -26,6 +26,13 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 104px;
+      }
+
+      section,
+      .section,
+      [id] {
+        scroll-margin-top: 104px;
       }
 
       body {
@@ -35,6 +42,7 @@
         color: var(--ink);
         background: #fff;
       }
+
 
       a {
         color: inherit;
@@ -47,156 +55,300 @@
       }
 
       .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 200;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 28px;
-        min-height: 112px;
-        padding: 22px clamp(24px, 5vw, 82px);
+        width: min(calc(100% - 32px), 1180px);
+        max-width: 1180px;
+        height: 68px;
+        padding: 0 16px 0 24px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 9999px;
         background: rgba(255, 255, 255, 0.96);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 12px 34px -6px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
         backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        transition: box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      body {
+        padding-top: 100px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        text-decoration: none;
       }
 
       .brand img {
-        width: 193px;
+        width: 148px;
         height: auto;
+        max-height: 48px;
+        display: block;
       }
 
       .menu-toggle {
         display: none;
-        width: 46px;
-        height: 46px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 50%;
         background: #fff;
         color: var(--ink);
-        font-size: 24px;
+        font-size: 18px;
         cursor: pointer;
+        align-items: center;
+        justify-content: center;
       }
 
       .primary-nav {
         display: flex;
         align-items: center;
-        gap: clamp(24px, 3.2vw, 66px);
-        font-size: 21px;
-        font-weight: 650;
+        gap: 16px;
       }
 
-      .primary-nav > a,
-      .solutions-trigger {
-        min-height: 48px;
-        display: inline-flex;
+      .nav-links {
+        display: flex;
         align-items: center;
-        justify-content: center;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
 
-      .primary-nav > a {
-        color: #16171b;
-      }
-
-      .primary-nav > a:hover,
-      .primary-nav > a:focus-visible {
-        color: var(--red);
-      }
-
-      .button {
-        min-height: 60px;
-        padding: 0 30px;
-        border-radius: 0;
-        background: var(--red);
-        color: #fff !important;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        box-shadow: 0 16px 34px rgba(245, 31, 42, 0.2);
-      }
-
-      .button:hover,
-      .button:focus-visible {
-        background: var(--red-dark);
-      }
-
-      .solutions-menu {
+      .nav-item {
         position: relative;
       }
 
-      .solutions-trigger {
-        gap: 8px;
+      .nav-link,
+      .dropdown-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+        padding: 0 13px;
         border: 0;
+        border-radius: 9999px;
         background: transparent;
-        color: #16171b;
-        font: inherit;
+        color: #374151;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 500;
+        text-decoration: none;
         cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.16s ease;
       }
 
-      .solutions-trigger span {
-        font-size: 22px;
-        line-height: 1;
-        transition: transform 0.18s ease;
+      .nav-link:hover,
+      .dropdown-trigger:hover {
+        color: #111827;
+        background: #f3f4f6;
       }
 
-      .solutions-trigger[aria-expanded="true"] {
-        color: var(--red);
+      .dropdown-trigger.is-active {
+        background: #e61e2b !important;
+        color: #ffffff !important;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 8px 18px;
       }
 
-      .solutions-trigger[aria-expanded="true"] span {
+      .dropdown-trigger.is-active .nav-chevron {
         transform: rotate(180deg);
+        color: #ffffff !important;
       }
 
-      .solutions-dropdown {
+      .nav-chevron {
+        width: 15px;
+        height: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+        color: #52525b;
+      }
+
+      .floating-dropdown {
         position: absolute;
-        top: calc(100% + 26px);
+        top: 100%;           /* no gap — touches bottom of button immediately */
         left: 50%;
-        width: min(345px, calc(100vw - 40px));
-        overflow: hidden;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 0 0 12px 12px;
-        box-shadow: var(--shadow);
-        opacity: 0;
-        visibility: hidden;
-        transform: translate(-50%, -8px);
-        transition: opacity 0.18s ease, transform 0.18s ease,
-          visibility 0.18s ease;
+        transform: translateX(-50%);
+        width: 380px;
+        background: transparent;
+        padding: 0;           /* wrapper has no padding */
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        z-index: 250;
       }
 
-      .solutions-dropdown.is-open {
-        opacity: 1;
-        visibility: visible;
-        transform: translate(-50%, 0);
+      /* Inner card — visually offset 6px below the button via margin-top */
+      .floating-dropdown-inner {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 14px;
+        box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.14), 0 0 1px 1px rgba(0, 0, 0, 0.04);
+        padding: 16px 18px;
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
       }
 
-      .solutions-dropdown a {
+      /* Invisible bridge — a large transparent zone at the top of the dropdown
+         that the mouse hovers over while crossing from button to card.
+         Covers the 6px margin + some extra, keeping hover continuous. */
+      .floating-dropdown::before {
+        content: "";
+        display: block;
+        height: 6px;   /* matches margin-top above */
+        width: 100%;
+      }
+
+      /* Also extend the nav-item downward so it stays hovered across the gap */
+      .nav-item::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        right: 0;
+        height: 6px;
+        display: block;
+      }
+
+      .floating-dropdown.is-open {
+        display: flex;
+        animation: indexDropdownFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes indexDropdownFade {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -6px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1);
+        }
+      }
+
+      .dropdown-view-all {
         display: flex;
         align-items: center;
-        min-height: 56px;
-        padding: 14px 38px;
-        color: #010814;
-        font-size: 20px;
-        font-weight: 760;
-        line-height: 1.35;
+        justify-content: space-between;
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        color: #e61e2b;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.15s ease;
       }
 
-      .solutions-dropdown a:first-child {
-        background: var(--red);
-        color: #fff;
+      .dropdown-view-all:hover {
+        background: #fff5f5;
       }
 
-      .solutions-dropdown a:hover,
-      .solutions-dropdown a:focus-visible {
-        background: var(--soft);
-        color: var(--red);
+      .dropdown-view-all .arrow {
+        color: #e61e2b;
+        font-size: 18px;
+        font-weight: 400;
+        transition: transform 0.15s ease;
       }
 
-      .solutions-dropdown a:first-child:hover,
-      .solutions-dropdown a:first-child:focus-visible {
-        background: var(--red-dark);
-        color: #fff;
+      .dropdown-view-all:hover .arrow {
+        transform: translateX(4px);
+      }
+
+      .dropdown-solution-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        background: transparent;
+        transition: background 0.15s ease;
+      }
+
+      .dropdown-solution-item:hover,
+      .dropdown-solution-item:focus-visible {
+        background: #f8fafc;
+        outline: none;
+      }
+
+      .dropdown-solution-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .dropdown-icon-box {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: #f4f4f5;
+        display: grid;
+        place-items: center;
+        color: #27272a;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .dropdown-solution-item:hover .dropdown-icon-box {
+        background: #e4e4e7;
+        color: #09090b;
+      }
+
+      .dropdown-solution-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #18181b;
+      }
+
+      .dropdown-solution-arrow {
+        color: #71717a;
+        font-size: 18px;
+        font-weight: 400;
+        transition: transform 0.15s ease, color 0.15s ease;
+      }
+
+      .dropdown-solution-item:hover .dropdown-solution-arrow {
+        transform: translateX(3px);
+        color: #18181b;
+      }
+
+      .header-cta-btn {
+        height: 42px;
+        padding: 0 20px;
+        border-radius: 12px;
+        background: #17171a;
+        color: #ffffff !important;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .header-cta-btn:hover,
+      .header-cta-btn:focus-visible {
+        background: #27272a;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+        transform: translateY(-1px);
       }
 
       .hero {
@@ -205,7 +357,7 @@
         grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
         align-items: center;
         gap: 40px;
-        padding: clamp(74px, 9vw, 126px) clamp(24px, 5vw, 82px);
+        padding: clamp(64px, 8vw, 92px) clamp(24px, 5vw, 82px) clamp(64px, 8vw, 100px);
         background:
           linear-gradient(
             90deg,
@@ -433,83 +585,65 @@
         outline-offset: 4px;
       }
 
-      @media (hover: hover) {
-        .solutions-menu:hover .solutions-dropdown {
-          opacity: 1;
-          visibility: visible;
-          transform: translate(-50%, 0);
-        }
-      }
-
       @media (max-width: 980px) {
         .site-header {
-          min-height: 88px;
-          padding: 18px 24px;
-        }
-
-        .brand img {
-          width: 154px;
+          width: calc(100% - 24px);
+          margin: 12px auto 0;
+          height: 60px;
+          padding: 0 16px;
         }
 
         .menu-toggle {
-          display: inline-grid;
-          place-items: center;
+          display: flex;
         }
 
         .primary-nav {
+          display: none;
           position: absolute;
-          top: 100%;
+          top: calc(100% + 12px);
           left: 0;
           right: 0;
-          display: none;
-          align-items: stretch;
           flex-direction: column;
-          gap: 0;
-          padding: 0 24px 24px;
+          align-items: stretch;
+          padding: 16px;
           background: #fff;
-          box-shadow: 0 22px 34px rgba(20, 20, 20, 0.08);
-          font-size: 18px;
+          border-radius: 20px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          gap: 8px;
+          z-index: 200;
         }
 
         .primary-nav.is-open {
           display: flex;
         }
 
-        .primary-nav > a,
-        .solutions-trigger {
-          width: 100%;
-          justify-content: center;
-          min-height: 54px;
-          border-bottom: 1px solid var(--line);
+        .nav-links {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 4px;
         }
 
-        .solutions-dropdown {
+        .floating-dropdown {
           position: static;
+          transform: none;
           width: 100%;
-          max-height: 0;
-          border: 0;
           box-shadow: none;
-          transform: none;
-          transition: max-height 0.22s ease, visibility 0.22s ease;
+          border: 1px solid #f1f3f5;
+          background: #fafafa;
+          border-radius: 14px;
+          margin-top: 4px;
         }
 
-        .solutions-dropdown.is-open {
-          max-height: 470px;
-          transform: none;
-        }
-
-        .solutions-dropdown a {
-          justify-content: center;
-          min-height: 48px;
-          padding: 12px 20px;
-          text-align: center;
-          font-size: 16px;
+        .header-cta-btn {
+          width: 100%;
+          margin-top: 8px;
         }
 
         .hero {
           grid-template-columns: 1fr;
           min-height: auto;
-          padding-top: 64px;
+          padding-top: 36px;
         }
 
         .kpis,
@@ -542,7 +676,7 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <a class="brand" href="#top" aria-label="OneERP home">
         <img src="public/oneerp-logo.svg" alt="OneERP - Manage Your Business With Us" />
       </a>
@@ -554,35 +688,161 @@
         aria-expanded="false"
         aria-controls="primary-nav"
       >
-        =
+        ☰
       </button>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <div class="solutions-menu">
-          <button
-            class="solutions-trigger"
-            type="button"
-            aria-expanded="false"
-            aria-controls="solutions-dropdown"
-          >
-            Solutions <span aria-hidden="true">v</span>
-          </button>
-          <div class="solutions-dropdown" id="solutions-dropdown">
-            <a class="solutions-overview-link" href="#industries">View All Solutions →</a>
-            <a href="#industries">Distribution ERP Solution</a>
-            <a href="#industries">Manufacturing ERP Solution</a>
-            <a href="#industries">Retail ERP Solution</a>
-            <a href="#industries">Agriculture ERP Solution</a>
-            <a href="#industries">Education ERP Software</a>
-            <a href="#industries">Healthcare ERP Solution</a>
-            <a href="#industries">ERP Solution For Non-Profit</a>
-          </div>
-        </div>
-        <a href="#industries">Industries</a>
-        <a href="/module">Modules</a>
-        <a href="#why">Why OneERP</a>
-        <a href="#contact">Contact</a>
-        <a class="button" href="#contact">Book a ERP Demo</a>
+                <ul class="nav-links">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link" href="#top">Home</a>
+          </li>
+
+          <!-- Solutions Dropdown -->
+          <li class="nav-item solutions-item" id="solutions-item">
+            <button
+              class="dropdown-trigger"
+              type="button"
+              id="solutions-trigger"
+              aria-expanded="false"
+              aria-controls="solutions-dropdown"
+            >
+              <span>Solutions</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="floating-dropdown solutions-dropdown" id="solutions-dropdown" role="menu">
+              <div class="floating-dropdown-inner">
+              <!-- View All Solutions -->
+              <a class="dropdown-view-all" href="#industries" role="menuitem">
+                <span>View All Solutions</span>
+                <span class="dropdown-view-all-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 1. Manufacturing ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 20h20M5 20V10l5-5 5 5V20M10 20v-5h4v5"></path>
+                      <path d="M2 20V12l3-3"></path>
+                      <path d="M22 20V12l-3-3"></path>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Manufacturing ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 2. Distribution ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                      <path d="M16 8h4l3 5v4h-7V8z"></path>
+                      <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                      <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Distribution ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 3. Retail ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                      <line x1="3" y1="6" x2="21" y2="6"></line>
+                      <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Retail ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 4. Agriculture ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22V12"></path>
+                      <path d="M12 12C12 12 7 10 5 5c4 0 7 3 7 7z"></path>
+                      <path d="M12 12C12 12 17 10 19 5c-4 0-7 3-7 7z"></path>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Agriculture ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 5. Education ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Education ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 6. Healthcare ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Healthcare ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+
+              <!-- 7. Nonprofit ERP -->
+              <a class="dropdown-solution-item" href="#industries" role="menuitem">
+                <div class="dropdown-solution-left">
+                  <div class="dropdown-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                  </div>
+                  <span class="dropdown-solution-title">Nonprofit ERP</span>
+                </div>
+                <span class="dropdown-solution-arrow">&#x2192;</span>
+              </a>
+            
+              </div>
+            </div></div>
+          </li>
+
+          <!-- Modules -->
+          <li class="nav-item">
+            <a class="nav-link" href="#modules">Modules</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item">
+            <a class="nav-link" href="#why">About</a>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+
+        <!-- CTA Button -->
+        <a class="header-cta-btn" href="#contact">Book a ERP Demo</a>
       </nav>
     </header>
 
@@ -702,47 +962,110 @@
     <script>
       const nav = document.querySelector(".primary-nav");
       const menuToggle = document.querySelector(".menu-toggle");
-      const solutionsMenu = document.querySelector(".solutions-menu");
-      const solutionsTrigger = document.querySelector(".solutions-trigger");
-      const solutionsDropdown = document.querySelector(".solutions-dropdown");
+      const solutionsItem = document.querySelector("#solutions-item");
+      const solutionsTrigger = document.querySelector("#solutions-trigger");
+      const solutionsDropdown = document.querySelector("#solutions-dropdown");
 
-      function setSolutions(open) {
-        solutionsDropdown.classList.toggle("is-open", open);
-        solutionsTrigger.setAttribute("aria-expanded", String(open));
+      // Tracks whether the dropdown is pinned open by a click
+      let isClickLocked = false;
+      let hoverCloseTimer = null;
+
+      function openDropdown() {
+        if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
+        solutionsDropdown.classList.add("is-open");
+        solutionsTrigger.classList.add("is-active");
+        solutionsTrigger.setAttribute("aria-expanded", "true");
+      }
+
+      function closeDropdown() {
+        isClickLocked = false;
+        solutionsDropdown.classList.remove("is-open");
+        solutionsTrigger.classList.remove("is-active");
+        solutionsTrigger.setAttribute("aria-expanded", "false");
+      }
+
+      function closeAllDropdowns() {
+        if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
+        closeDropdown();
       }
 
       function setMenu(open) {
         nav.classList.toggle("is-open", open);
         menuToggle.setAttribute("aria-expanded", String(open));
         menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-        menuToggle.textContent = open ? "x" : "=";
+        menuToggle.textContent = open ? "×" : "☰";
+        if (!open) closeAllDropdowns();
       }
 
       menuToggle.addEventListener("click", () => {
         setMenu(!nav.classList.contains("is-open"));
       });
 
-      solutionsTrigger.addEventListener("click", () => {
-        setSolutions(!solutionsDropdown.classList.contains("is-open"));
-      });
+      // Click: pin open if closed, release pin (close) if already click-locked
+      if (solutionsTrigger) {
+        solutionsTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isClickLocked) {
+            // Second click on trigger → close
+            closeDropdown();
+          } else {
+            // First click → pin open
+            isClickLocked = true;
+            openDropdown();
+          }
+        });
+      }
 
-      solutionsMenu.addEventListener("mouseenter", () => setSolutions(true));
-      solutionsMenu.addEventListener("mouseleave", () => setSolutions(false));
+      // Hover: only works when NOT click-locked
+      if (solutionsItem) {
+        solutionsItem.addEventListener("mouseenter", () => {
+          if (window.innerWidth > 980) {
+            if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
+            openDropdown();
+          }
+        });
 
+        solutionsItem.addEventListener("mouseleave", () => {
+          if (window.innerWidth > 980 && !isClickLocked) {
+            hoverCloseTimer = setTimeout(() => {
+              closeDropdown();
+            }, 250);
+          }
+        });
+
+        // Cancel close if mouse re-enters the dropdown panel
+        solutionsDropdown.addEventListener("mouseenter", () => {
+          if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
+        });
+
+        solutionsDropdown.addEventListener("mouseleave", () => {
+          if (window.innerWidth > 980 && !isClickLocked) {
+            hoverCloseTimer = setTimeout(() => {
+              closeDropdown();
+            }, 250);
+          }
+        });
+      }
+
+      // Click outside → always closes (even if click-locked)
       document.addEventListener("click", (event) => {
-        if (!solutionsMenu.contains(event.target)) setSolutions(false);
+        if (solutionsItem && !solutionsItem.contains(event.target)) {
+          closeAllDropdowns();
+        }
       });
 
+      // Escape → always closes
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
-          setSolutions(false);
+          closeAllDropdowns();
           setMenu(false);
         }
       });
 
+      // Clicking a nav link closes everything
       nav.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
-          setSolutions(false);
+          closeAllDropdowns();
           setMenu(false);
         });
       });
