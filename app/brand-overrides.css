@@ -514,6 +514,64 @@ main>footer,.inner-page>.inner-footer{background-image:none!important}
 .modules-page .inner-hero h1 em{color:#ec2630}
 @media(max-width:560px){.modules-page .inner-hero{padding-top:48px}}
 
+/* Module flow: keep every module fully reachable and use a standard marketing-site type hierarchy. */
+.modules-page .flow-section{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(22px,2.4vw,38px);min-height:0;padding:clamp(48px,7vw,104px) max(24px,calc((100vw - 1808px)/2));box-sizing:border-box;box-shadow:inset 0 1px rgb(255 255 255 / .18)}
+.modules-page .flow-section>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:24px}.modules-page .flow-section>div:first-child p{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.4;text-transform:uppercase}.modules-page .flow-section>div:first-child span{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.15em;line-height:1.4;text-transform:uppercase;opacity:.72}
+.modules-page .flow-section hr{width:100%;height:0;margin:0;border:0;border-top-width:1px;border-top-style:solid;opacity:.55}
+.modules-page .flow-section h2{max-width:12ch;margin:0;font-family:"Poppins",var(--sans);font-size:clamp(3.25rem,6.4vw,7rem);font-weight:700;line-height:.94;letter-spacing:-.06em;text-transform:uppercase;text-wrap:balance}
+.modules-page .flow-section>p.max-w-\[58ch\]{max-width:65ch;margin:0;font-size:clamp(1.125rem,1.55vw,1.5rem);font-weight:400;line-height:1.58}
+.modules-page .flow-section>div.flex.flex-wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.modules-page .flow-section>div.flex.flex-wrap>div{min-width:0}.modules-page .flow-section>div.flex.flex-wrap>div>p:first-child{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1.4;text-transform:uppercase}.modules-page .flow-section>div.flex.flex-wrap>div>p:last-child{margin:0;font-size:15px;line-height:1.65;opacity:.78}
+.modules-page .flow-section>div.mt-auto{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:4px}.modules-page .flow-section>div.mt-auto>p{max-width:58ch;margin:0;font-size:16px;line-height:1.6}.modules-page .flow-section>div.mt-auto>a{display:inline-flex;flex:0 0 auto;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.2;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 22px rgb(0 0 0 / .14);transition:transform .2s ease,box-shadow .2s ease}.modules-page .flow-section>div.mt-auto>a:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgb(0 0 0 / .2)}.modules-page .flow-section>div.mt-auto>a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:900px){.modules-page .flow-section{padding-inline:24px}.modules-page .flow-section>div.flex.flex-wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.modules-page .flow-section h2{font-size:clamp(3rem,9vw,5.5rem)}}
+@media(max-width:600px){.modules-page .flow-section{gap:22px;padding:52px 20px}.modules-page .flow-section>div:first-child{align-items:flex-start}.modules-page .flow-section>div:first-child p,.modules-page .flow-section>div:first-child span{font-size:10px;letter-spacing:.11em}.modules-page .flow-section>div:first-child span{white-space:nowrap}.modules-page .flow-section h2{font-size:clamp(2.75rem,13vw,4.25rem);line-height:.96}.modules-page .flow-section>p.max-w-\[58ch\]{font-size:17px;line-height:1.6}.modules-page .flow-section>div.flex.flex-wrap{grid-template-columns:1fr;gap:22px}.modules-page .flow-section>div.flex.flex-wrap>div>p:last-child{font-size:15px}.modules-page .flow-section>div.mt-auto{align-items:stretch;flex-direction:column}.modules-page .flow-section>div.mt-auto>p{font-size:15px}.modules-page .flow-section>div.mt-auto>a{justify-content:center;min-height:48px}}
+
+/* Panels remain in normal document flow: their height comes from the actual copy,
+   so long feature descriptions cannot be clipped or stack over the next module. */
+.modules-page .flow-section{position:relative!important;z-index:auto!important;height:auto!important;scroll-margin-top:96px}
+/* The ten module panels form one pinned horizontal gallery. The page header,
+   introductory hero and footer remain regular vertical page content. */
+.modules-page .flow-art-container{overflow:hidden;isolation:isolate}
+.modules-page .flow-horizontal-track{display:flex;width:max-content;will-change:transform}
+@media(min-width:901px){
+  .modules-page .flow-section{
+    position:relative!important;
+    top:auto;
+    z-index:auto!important;
+    height:calc(100svh - 80px)!important;
+    min-height:0;
+    flex:0 0 100vw;
+    width:100vw!important;
+    display:grid;
+    grid-template-rows:auto 1px auto 1px auto 1px minmax(0,1fr) 1px auto;
+    gap:0;
+    padding-block:clamp(28px,4vh,54px);
+  }
+  .modules-page .flow-section>div.flex.flex-wrap{align-content:center}
+  .modules-page .flow-section>div.mt-auto{margin-top:0}
+  .modules-page .flow-section>div:first-child p,.modules-page .flow-section>div:first-child span{font-size:11px}
+  .modules-page .flow-section h2{font-size:clamp(3.25rem,5.5vw,6rem);line-height:.92}
+  .modules-page .flow-section>p.max-w-\[58ch\]{font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.5}
+  .modules-page .flow-section>div.flex.flex-wrap{gap:clamp(16px,2vw,32px)}
+  .modules-page .flow-section>div.flex.flex-wrap>div>p:first-child{margin-bottom:6px;font-size:11px}
+  .modules-page .flow-section>div.flex.flex-wrap>div>p:last-child{font-size:14px;line-height:1.45}
+  .modules-page .flow-section>div.mt-auto>p{font-size:14px;line-height:1.45}
+  .modules-page .flow-section>div.mt-auto>a{padding:12px 18px;font-size:11px}
+}
+@media(min-width:901px) and (max-height:899px){
+  .modules-page .flow-section{padding-block:clamp(18px,3vh,28px)}
+  .modules-page .flow-section h2{font-size:clamp(2.75rem,4.7vw,4.75rem);line-height:.9}
+  .modules-page .flow-section>p.max-w-\[58ch\]{font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.42}
+  .modules-page .flow-section>div.flex.flex-wrap>div>p:last-child{font-size:13px;line-height:1.35}
+  .modules-page .flow-section>div.mt-auto>p{font-size:13px;line-height:1.35}
+  .modules-page .flow-section>div.mt-auto>a{padding:10px 16px;font-size:10px}
+}
+@media(max-width:900px){
+  .modules-page .flow-art-container{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x}
+  .modules-page .flow-art-container::-webkit-scrollbar{display:none}
+  .modules-page .flow-section{flex:0 0 100vw;width:100vw!important;min-height:calc(100svh - 70px);scroll-snap-align:start}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.modules-page .flow-art-container{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.modules-page .flow-art-container::-webkit-scrollbar{display:none}}
+
 /* Module directory: titles lead; one selected module opens its complete detail. */
 .modules-page .module-showcase{display:block;padding-top:42px;padding-bottom:104px}
 .modules-page .module-accordion{border-top:1px solid #49494c}

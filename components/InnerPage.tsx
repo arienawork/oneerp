@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Header } from "@/components/SiteExperience";
 import { AboutParallaxContent } from "@/components/ui/text-parallax-content-scroll";
+import FlowArt, { FlowSection } from "@/components/ui/story-scroll";
 import { moduleRecords, solutionRecords, type SolutionRecord } from "@/lib/siteData";
 
 type PageKind = "solutions" | "modules" | "about" | "contact";
@@ -38,35 +39,268 @@ export function SolutionsOverview() {
   return <PageShell eyebrow="OneERP solutions" title="ERP solutions built around your industry." intro="Explore connected business workflows shaped around the operational needs of manufacturing, distribution, retail, agriculture, education, healthcare and nonprofit teams."><section className="inner-section"><div className="solution-card-grid">{solutionRecords.map((solution) => <article className="solution-card" key={solution.slug}><p className="section-label">{solution.label}</p><h2>{solution.title}</h2><p>{solution.description}</p><ul>{solution.features.slice(0, 3).map((feature) => <li key={feature}>✓ {feature}</li>)}</ul><a className="text-link" href={solution.path}>More Details about {solution.label} →</a></article>)}</div></section><section className="inner-band"><div><p className="section-label">Need help choosing?</p><h2>Not sure which solution fits?</h2><p>Tell us how your teams work and we can discuss the right starting point.</p></div><a className="button" href="/contact">Talk to our team</a></section></PageShell>;
 }
 
+const moduleStoryData = [
+  {
+    number: "01",
+    label: "Accounting & Finance",
+    anchor: "accounting-finance",
+    titleLines: ["Accounting", "& Finance"],
+    bg: "#0c0f17",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#0c0f17] hover:bg-neutral-200",
+    description: "Bring financial control, cash flow and reporting into one connected view.",
+    features: [
+      { name: "General ledger", description: "Complete multi-currency general ledger with real-time audit trails and automated reconciliations." },
+      { name: "Payables & receivables", description: "Streamlined invoice processing, automated customer ageing tracking and cash flow forecasting." },
+      { name: "Budgeting", description: "Flexible departmental budgets, real-time variance alerts and cost-centre tracking." },
+      { name: "Financial reports", description: "Instant P&L statements, balance sheets, cash flow tracking and tax-ready statutory exports." },
+    ],
+    tagline: "Real-time ledger, tax and cash flow clarity connected directly with business operations.",
+  },
+  {
+    number: "02",
+    label: "Inventory & Warehouse",
+    anchor: "inventory-warehouse",
+    titleLines: ["Inventory", "& Warehouse"],
+    bg: "#ef202c",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#ef202c] hover:bg-neutral-100",
+    description: "Know what you have, where it is and when to replenish it.",
+    features: [
+      { name: "Stock tracking", description: "Real-time batch, serial number and expiry tracking across every storage location." },
+      { name: "Multi-location", description: "Centralized multi-warehouse management with automated inter-branch stock transfers." },
+      { name: "Replenishment", description: "Intelligent reorder points, safety stock calculations and automated purchase triggers." },
+      { name: "MRP", description: "Material requirements planning synchronised directly with production and sales orders." },
+    ],
+    tagline: "Total stock visibility and warehouse velocity from receiving to customer dispatch.",
+  },
+  {
+    number: "03",
+    label: "Sales & CRM",
+    anchor: "sales-crm",
+    titleLines: ["Sales", "& CRM"],
+    bg: "#f5f0e8",
+    color: "#0a0a0a",
+    hrClass: "border-black/40",
+    ctaClass: "bg-black text-white hover:bg-neutral-800",
+    description: "Keep every lead, quotation and customer conversation connected.",
+    features: [
+      { name: "Leads", description: "Omni-channel lead capture, automated routing and conversion milestone tracking." },
+      { name: "Opportunities", description: "Visual pipeline management with stage win-probabilities and revenue forecasting." },
+      { name: "Quotations", description: "Fast quote generation with configured price lists, margin alerts and approval rules." },
+      { name: "Sales orders", description: "Seamless conversion from quote to order with inventory checks and billing sync." },
+    ],
+    tagline: "Turn pipeline opportunities into closed orders with shared customer history.",
+  },
+  {
+    number: "04",
+    label: "Purchasing & Supplier Management",
+    anchor: "purchasing",
+    titleLines: ["Purchasing", "& Suppliers"],
+    bg: "#1a3de8",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#1a3de8] hover:bg-neutral-200",
+    description: "Create a clearer buying process from request to supplier management.",
+    features: [
+      { name: "Requisitions", description: "Departmental purchase requests with multi-level approval matrices and budget checks." },
+      { name: "RFQs", description: "Automated requests for quotations, vendor comparison matrices and bid evaluation." },
+      { name: "Purchase orders", description: "End-to-end PO lifecycle tracking from issuance to delivery confirmation and 3-way matching." },
+      { name: "Suppliers", description: "Comprehensive supplier scoring, vendor compliance records and active contract management." },
+    ],
+    tagline: "Transparent procurement workflows that keep purchasing costs under control.",
+  },
+  {
+    number: "05",
+    label: "Manufacturing & Production Planning",
+    anchor: "manufacturing",
+    titleLines: ["Manufacturing", "& Planning"],
+    bg: "#18191c",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#18191c] hover:bg-neutral-200",
+    description: "Plan production, control materials and monitor work in progress.",
+    features: [
+      { name: "Bills of materials", description: "Multi-level BOMs with scrap allowances, operations routing and revision control." },
+      { name: "Work orders", description: "Real-time shop-floor work orders, machine capacity tracking and actual vs standard costing." },
+      { name: "Scheduling", description: "Interactive Gantt visualisations for work center loads, lead times and bottlenecks." },
+      { name: "Quality control", description: "In-line inspections, quality checkpoints, defect logging and compliance reports." },
+    ],
+    tagline: "Synchronize raw materials, machine capacity and shop-floor execution in real time.",
+  },
+  {
+    number: "06",
+    label: "HR & Payroll",
+    anchor: "hr-payroll",
+    titleLines: ["HR &", "Payroll"],
+    bg: "#064e3b",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#064e3b] hover:bg-neutral-200",
+    description: "Support employee information, time and people operations in one place.",
+    features: [
+      { name: "Employee records", description: "Centralized personnel profiles, digital documents and company organization charts." },
+      { name: "Attendance", description: "Integrated biometric clock-in, mobile attendance, shift schedules and overtime rules." },
+      { name: "Leave", description: "Automated leave entitlement policies, holiday calendars and manager approval flows." },
+      { name: "Payroll", description: "Automated salary processing with statutory deductions, direct bank files and digital payslips." },
+    ],
+    tagline: "Empower people operations while ensuring statutory compliance and accurate payroll.",
+  },
+  {
+    number: "07",
+    label: "Project Management",
+    anchor: "project-management",
+    titleLines: ["Project", "Management"],
+    bg: "#ede9df",
+    color: "#111111",
+    hrClass: "border-black/40",
+    ctaClass: "bg-black text-white hover:bg-neutral-800",
+    description: "Coordinate work, resources and delivery with shared project context.",
+    features: [
+      { name: "Planning", description: "Project work breakdown structures, milestones, dependencies and sprint planning." },
+      { name: "Tasks", description: "Interactive Kanban boards, task assignment, progress tracking and checklists." },
+      { name: "Time tracking", description: "Real-time timesheet logging, billable vs non-billable categorization and team allocation." },
+      { name: "Billing", description: "Milestone-based billing schedules, progress claims and live project profitability analysis." },
+    ],
+    tagline: "Deliver projects on schedule and budget with clear resource allocation.",
+  },
+  {
+    number: "08",
+    label: "CRM & Helpdesk",
+    anchor: "helpdesk",
+    titleLines: ["CRM &", "Helpdesk"],
+    bg: "#4c1d95",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#4c1d95] hover:bg-neutral-200",
+    description: "Give service teams structured ways to manage customer support.",
+    features: [
+      { name: "Tickets", description: "Multi-channel ticket intake from email, portal and chat with automated routing." },
+      { name: "SLAs", description: "Configurable response and resolution SLAs with automated escalation warnings." },
+      { name: "Knowledge base", description: "Searchable self-service articles, troubleshooting guides and standard resolutions." },
+      { name: "Escalations", description: "Multi-tier support escalation workflows, supervisor alerts and CSAT tracking." },
+    ],
+    tagline: "Resolve customer inquiries faster with connected service tickets and customer history.",
+  },
+  {
+    number: "09",
+    label: "E-commerce & Online Sales",
+    anchor: "ecommerce",
+    titleLines: ["E-Commerce", "& Online"],
+    bg: "#c2410c",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#c2410c] hover:bg-neutral-200",
+    description: "Connect online orders with product, inventory and fulfilment workflows.",
+    features: [
+      { name: "Product catalogue", description: "Unified product descriptions, variants, pricing tiers and real-time stock sync." },
+      { name: "Orders", description: "Automated online order ingestion, payment validation and automated order routing." },
+      { name: "Fulfilment", description: "Pick-pack-ship logistics dispatch integrated with major courier shipping partners." },
+      { name: "Payments", description: "Integrated payment gateway support with automated billing reconciliation and refunds." },
+    ],
+    tagline: "Bridge online sales channels directly into inventory, dispatch and financial ledgers.",
+  },
+  {
+    number: "10",
+    label: "Reporting & Analytics",
+    anchor: "reporting-analytics",
+    titleLines: ["Reporting", "& Analytics"],
+    bg: "#0a0e1a",
+    color: "#ffffff",
+    hrClass: "border-white/40",
+    ctaClass: "bg-white text-[#0a0e1a] hover:bg-neutral-200",
+    description: "Turn operational data into dashboards, KPIs and clearer decisions.",
+    features: [
+      { name: "Dashboards", description: "Role-based executive, operational and departmental interactive dashboards." },
+      { name: "KPIs", description: "Real-time business metrics tracking revenue, margins, turnaround time and utilization." },
+      { name: "Reports", description: "Comprehensive scheduled reporting with automated PDF/Excel distribution." },
+      { name: "Data export", description: "Enterprise REST APIs, automated CSV exports and BI data warehouse links." },
+    ],
+    tagline: "Turn cross-departmental operations into actionable insights and strategic clarity.",
+  },
+];
+
 export function ModulesPage() {
-  const [selected, setSelected] = useState<number | null>(null);
+  return (
+    <PageShell
+      tone="modules-page"
+      eyebrow="OneERP ERP modules"
+      title="Everything your business needs. Connected."
+      intro="Explore the functional modules that help finance, operations, sales and management work from shared business information."
+    >
+      <FlowArt aria-label="OneERP Modules Story Scroll">
+        {moduleStoryData.map((module) => (
+          <FlowSection
+            key={module.anchor}
+            id={module.anchor}
+            aria-label={`OneERP ${module.label}`}
+            style={{ backgroundColor: module.bg, color: module.color }}
+          >
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold uppercase tracking-[0.2em]">
+                {module.number} — OneERP {module.label}
+              </p>
+              <span className="text-xs font-mono uppercase tracking-[0.15em] opacity-60">
+                Module {module.number} / 10
+              </span>
+            </div>
 
-  useEffect(() => {
-    const selectedFromHash = moduleRecords.findIndex((module) => module[2] === window.location.hash.slice(1));
-    if (selectedFromHash >= 0) setSelected(selectedFromHash);
-  }, []);
+            <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
 
-  return <PageShell tone="modules-page" eyebrow="OneERP ERP modules" title="Everything your business needs. Connected." intro="Explore the functional modules that help finance, operations, sales and management work from shared business information."><section className="inner-section module-showcase"><div className="module-accordion">{moduleRecords.map(([number, label, anchor, description, features], index) => {
-    const isOpen = selected === index;
-    const panelId = `${anchor}-details`;
+            <div>
+              <h2 className="text-[clamp(2.75rem,8.5vw,9.5rem)] font-bold leading-[0.85] uppercase tracking-tight">
+                {module.titleLines.map((line, i) => (
+                  <span key={i} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+            </div>
 
-    return <article className={`module-accordion-item ${isOpen ? "is-open" : ""}`} id={anchor} key={anchor}>
-      <button type="button" className="module-accordion-trigger" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setSelected(isOpen ? null : index)}>
-        <span className="module-accordion-number">{number}</span>
-        <strong>{label}</strong>
-        <span className="module-accordion-icon" aria-hidden="true">+</span>
-      </button>
-      <div className="module-accordion-panel" id={panelId} hidden={!isOpen}>
-        <div className="module-accordion-panel-inner">
-          <p className="section-label">OneERP {label}</p>
-          <h2>{label} that works with the rest of your business.</h2>
-          <p>{description} OneERP keeps relevant information connected with the wider business workflow, helping teams work from shared context.</p>
-          <div className="module-tags">{features.map((feature) => <span key={feature}>{feature}</span>)}</div>
-          <a className="button" href="/contact?intent=demo#enquiry-form">Discuss this module <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </article>;
-  })}</div></section></PageShell>;
+            <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
+
+            <p className="max-w-[58ch] text-[clamp(1rem,2.1vw,1.85rem)] font-normal leading-relaxed">
+              {module.description}{" "}
+              <span className="opacity-80">
+                OneERP keeps relevant information connected with the wider business workflow, helping teams work from shared context.
+              </span>
+            </p>
+
+            <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
+
+            <div className="flex flex-wrap gap-[3vw]">
+              {module.features.map((feat) => (
+                <div className="min-w-[180px] flex-1" key={feat.name}>
+                  <p className="mb-2 text-sm font-bold uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="opacity-60">✓</span> {feat.name}
+                  </p>
+                  <p className="text-[clamp(0.85rem,1.25vw,1.05rem)] leading-relaxed opacity-75">
+                    {feat.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
+
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-[1vw]">
+              <p className="max-w-[50ch] text-[clamp(0.95rem,1.4vw,1.25rem)] font-normal leading-relaxed opacity-90">
+                {module.tagline}
+              </p>
+              <a
+                href={`/contact?intent=demo&module=${module.anchor}#enquiry-form`}
+                className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-[0.14em] transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg ${module.ctaClass}`}
+              >
+                Discuss this module <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </FlowSection>
+        ))}
+      </FlowArt>
+    </PageShell>
+  );
 }
 
 function LegacyAboutPage() {
