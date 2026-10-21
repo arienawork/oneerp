@@ -32,3 +32,35 @@
 /* Accessible Solutions dropdown, matching the referenced OneERP navigation. */
 .solutions-menu{position:relative}.solutions-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:102px;height:38px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}.solutions-trigger span{font-size:19px;line-height:1;transform:translateY(-2px);transition:transform .2s ease}.solutions-menu:hover .solutions-trigger,.solutions-trigger[aria-expanded="true"]{z-index:1;border-color:#e9232d22;background:var(--forest);color:#fff;transform:translateY(-3px);box-shadow:0 9px 18px #71121824}.solutions-trigger[aria-expanded="true"] span{transform:translateY(2px) rotate(180deg)}.solutions-trigger:focus-visible,.solutions-dropdown a:focus-visible{outline:3px solid #202124;outline-offset:3px}.solutions-dropdown{position:absolute;z-index:100;top:calc(100% + 14px);left:50%;width:min(350px,calc(100vw - 40px));padding:10px 0;overflow:hidden;border:1px solid #ead9da;border-radius:0 0 12px 12px;background:#fff;box-shadow:0 22px 45px #5c131a26;opacity:0;visibility:hidden;transform:translate(-50%,-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}.solutions-dropdown.is-open{opacity:1;visibility:visible;transform:translate(-50%,0)}.solutions-dropdown a{display:flex;align-items:center;min-height:54px;padding:14px 28px;color:var(--ink);font-size:14px;font-weight:650;line-height:1.35;transition:background .18s ease,color .18s ease,padding .18s ease}.solutions-dropdown a:hover{background:#fff0f0;color:var(--forest);padding-left:33px}
 @media(max-width:900px){.solutions-menu{width:100%}.solutions-trigger{width:100%;min-height:48px;height:auto;padding:13px 14px;border-radius:0;border-bottom:1px solid var(--line);font-size:inherit}.solutions-menu:hover .solutions-trigger,.solutions-trigger[aria-expanded="true"]{border-color:var(--line);background:#fff0f0;color:var(--forest);box-shadow:none;transform:none}.solutions-dropdown{position:static;width:100%;margin:0;border:0;border-radius:0;box-shadow:none;transform:none;max-height:0;padding:0;opacity:1;visibility:hidden;transition:max-height .25s ease,visibility .25s ease,padding .25s ease}.solutions-dropdown.is-open{max-height:460px;padding:4px 0 8px;visibility:visible;transform:none}.solutions-dropdown a{min-height:44px;padding:11px 28px;font-size:14px;text-align:center;justify-content:center}.solutions-dropdown a:hover{padding-left:28px}.solutions-trigger:focus-visible,.solutions-dropdown a:focus-visible{outline-offset:-4px}}
+
+/* ── Floating WhatsApp button ── */
+.wa-float-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+  text-decoration: none;
+  animation: wa-pulse 2.2s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.wa-float-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+}
+.wa-float-btn:focus-visible {
+  outline: 3px solid #25D366;
+  outline-offset: 4px;
+}
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.55); }
+  50%       { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 14px rgba(37,211,102,0); }
+}
+

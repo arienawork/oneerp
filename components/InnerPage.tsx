@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import { useContactEmail } from "@/lib/useContactEmail";
 import { Header } from "@/components/SiteExperience";
 import { AboutParallaxContent } from "@/components/ui/text-parallax-content-scroll";
 import FlowArt, { FlowSection } from "@/components/ui/story-scroll";
@@ -9,7 +11,7 @@ import { moduleRecords, solutionRecords, type SolutionRecord } from "@/lib/siteD
 type PageKind = "solutions" | "modules" | "about" | "contact";
 
 export function Footer() {
-  return <footer className="inner-footer"><a className="back-to-top" href="#top" aria-label="Back to top">↑</a><div className="footer-main"><div className="footer-intro"><a className="brand" href="/"><img className="logo-image" src="/oneerp-logo-footer.svg" alt="OneERP" /></a><p>OneERP is an ERP and business management solution that helps businesses connect their work in one platform.</p><a className="footer-phone" href="tel:+601120658521">⌕&nbsp;&nbsp;+60-1120658521</a></div><div className="footer-contact"><h3>Contact</h3><p><strong>Malaysia Office</strong></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off, Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Wilayah Persekutuan, Malaysia</p><a href="mailto:info@oneerp.com">✉&nbsp;&nbsp;info@oneerp.com</a></div><div><h3>Explore OneERP</h3><a href="/module">ERP Modules</a><a href="/solutions">Industries</a><a href="/about#implementation">Implementation</a><a href="/contact">More Details</a></div></div><div className="copyright">© {new Date().getFullYear()} OneERP. All rights reserved.</div></footer>;
+  return <footer className="inner-footer"><div className="footer-main"><div className="footer-intro"><a className="brand" href="/"><img className="logo-image" src="/oneerp-logo-footer.svg" alt="OneERP" /></a><p>OneERP is an ERP and business management solution that helps businesses connect their work in one platform.</p><a className="footer-phone" href="tel:+601120658521">⌕&nbsp;&nbsp;+60-1120658521</a></div><div className="footer-contact"><h3>Contact</h3><p><strong>Malaysia Office</strong></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off, Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Wilayah Persekutuan, Malaysia</p><a href="mailto:info@oneerp.com">✉&nbsp;&nbsp;info@oneerp.com</a></div><div><h3>Explore OneERP</h3><a href="/module">ERP Modules</a><a href="/solutions">Industries</a><a href="/about#implementation">Implementation</a><a href="/contact">More Details</a></div></div><div className="copyright">© {new Date().getFullYear()} OneERP. All rights reserved.</div></footer>;
 }
 
 function DistributionWorkflowGraphic() {
@@ -312,14 +314,53 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const { send: sendContact, status: contactStatus } = useContactEmail();
   const [intent, setIntent] = useState("General enquiry");
   const [solution, setSolution] = useState("Not Sure");
   useEffect(() => { const params = new URLSearchParams(window.location.search); if (params.get("intent") === "demo") setIntent("Book a Demo"); const match = solutionRecords.find((item) => item.name.toLowerCase() === params.get("solution")); if (match) setSolution(match.label); }, []);
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const data = new FormData(event.currentTarget); const body = [`Enquiry type: ${intent}`, `Solution: ${solution}`, `Name: ${data.get("name")}`, `Company: ${data.get("company")}`, `Email: ${data.get("email")}`, `Phone: ${data.get("phone")}`, "", String(data.get("message") || "")].join("\n"); window.location.href = `mailto:info@oneerp.com?subject=${encodeURIComponent(`OneERP: ${intent}`)}&body=${encodeURIComponent(body)}`; setSent(true); };
-  return <PageShell tone="contact-page" eyebrow="Contact OneERP" title="Tell us what you want to connect." intro="Share your business requirements and the right OneERP team will follow up. Complete the form and your email app will open with the enquiry prepared."><section id="enquiry-form" className="inner-section contact-layout"><div><p className="section-label">Malaysia office</p><h2>Let’s start with your questions.</h2><p>For product, implementation or partnership enquiries, contact us and include the areas you want to bring together.</p><p><a href="mailto:info@oneerp.com">info@oneerp.com</a><br /><a href="tel:+601120658521">+60-11 2065 8521</a></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Malaysia</p><iframe className="contact-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248.9827124638086!2d101.7019725235889!3d3.167381747086348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc48216bc65173%3A0x3c500df88a372cfe!2sLMS%20Building!5e0!3m2!1sen!2smy!4v1791431853621!5m2!1sen!2smy" title="OneERP Malaysia office location" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /></div><form className="inner-form" onSubmit={submit}><label>Full name<input name="name" required autoComplete="name" /></label><label>Company / organisation<input name="company" required autoComplete="organization" /></label><div className="form-two"><label>Email<input name="email" type="email" required autoComplete="email" /></label><label>Phone <small>(optional)</small><input name="phone" type="tel" autoComplete="tel" /></label></div><label>Enquiry type<select value={intent} onChange={(event) => setIntent(event.target.value)}><option>General enquiry</option><option>Book a Demo</option></select></label><label>Solution of interest<select value={solution} onChange={(event) => setSolution(event.target.value)}><option>Not Sure</option>{solutionRecords.map((item) => <option key={item.name}>{item.label}</option>)}</select></label><label>Message / requirements<textarea name="message" rows={6} required /></label><button className="button" type="submit">Open email to send →</button>{sent && <p className="contact-success" role="status">Your email app should now be open with this enquiry.</p>}</form></section></PageShell>;
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    void sendContact({
+      from_name: String(data.get("name") || ""),
+      from_email: String(data.get("email") || ""),
+      reply_to: String(data.get("email") || ""),
+      company: String(data.get("company") || ""),
+      phone: String(data.get("phone") || ""),
+      subject: `OneERP: ${intent}`,
+      enquiry_type: intent,
+      solution,
+      message: String(data.get("message") || ""),
+    });
+  };
+  return <PageShell tone="contact-page" eyebrow="Contact OneERP" title="Tell us what you want to connect." intro="Share your business requirements and the right OneERP team will follow up. Complete the form to send your enquiry directly to our team."><section id="enquiry-form" className="inner-section contact-layout"><div><p className="section-label">Malaysia office</p><h2>Let’s start with your questions.</h2><p>For product, implementation or partnership enquiries, contact us and include the areas you want to bring together.</p><p><a href="mailto:info@oneerp.com">info@oneerp.com</a><br /><a href="tel:+601120658521">+60-11 2065 8521</a></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Malaysia</p><iframe className="contact-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248.9827124638086!2d101.7019725235889!3d3.167381747086348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc48216bc65173%3A0x3c500df88a372cfe!2sLMS%20Building!5e0!3m2!1sen!2smy!4v1791431853621!5m2!1sen!2smy" title="OneERP Malaysia office location" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /></div><form className="inner-form" onSubmit={submit}><label>Full name<input name="name" required autoComplete="name" /></label><label>Company / organisation<input name="company" required autoComplete="organization" /></label><div className="form-two"><label>Email<input name="email" type="email" required autoComplete="email" /></label><label>Phone <small>(optional)</small><input name="phone" type="tel" autoComplete="tel" /></label></div><label>Enquiry type<select value={intent} onChange={(event) => setIntent(event.target.value)}><option>General enquiry</option><option>Book a Demo</option></select></label><label>Solution of interest<select value={solution} onChange={(event) => setSolution(event.target.value)}><option>Not Sure</option>{solutionRecords.map((item) => <option key={item.name}>{item.label}</option>)}</select></label><label>Message / requirements<textarea name="message" rows={6} required /></label><button className="button" type="submit" disabled={contactStatus === "sending"} aria-busy={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending..." : "Send enquiry"} <span aria-hidden="true">→</span></button>{contactStatus === "success" && <p className="contact-success" role="status">Thank you! Your enquiry has been sent to our team.</p>}{contactStatus === "error" && <p className="contact-error" role="alert">We could not send your enquiry. Please try again or email <a href="mailto:info@oneerp.com">info@oneerp.com</a>.</p>}</form></section></PageShell>;
+}
+
+function SolutionWorkflow({ steps }: { steps: string[] }) {
+  const workflowRef = useRef<HTMLDivElement>(null);
+  const visible = useInView(workflowRef, { amount: 0.3 });
+  const reducedMotion = useReducedMotion();
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    if (!visible || reducedMotion || steps.length < 2) return;
+    setActiveStep(0);
+    const timer = window.setInterval(() => {
+      setActiveStep((current) => (current + 1) % steps.length);
+    }, 2200);
+    return () => window.clearInterval(timer);
+  }, [visible, reducedMotion, steps.length]);
+
+  const animate = visible && !reducedMotion;
+  return <div ref={workflowRef} className="workflow-grid solution-workflow" role="list" aria-label="Workflow from start to finish">
+    {steps.map((step, index) => <div
+      key={step}
+      role="listitem"
+      className={`solution-workflow-step ${animate && index === activeStep ? "is-active" : ""} ${animate && index < activeStep ? "is-complete" : ""}`}
+    ><b>{String(index + 1).padStart(2, "0")}</b><span>{step}</span><i className="solution-workflow-progress" aria-hidden="true" /></div>)}
+  </div>;
 }
 
 export function SolutionPage({ solution }: { solution: SolutionRecord }) {
-  return <PageShell eyebrow={solution.label} title={solution.title} intro={solution.description}><section className="inner-section solution-detail"><div className="solution-detail-intro"><p className="section-label">Built for {solution.name.toLowerCase()} teams</p><h2>{solution.lead}</h2><p>Connect the processes, information and people that keep your operation moving with a practical ERP foundation.</p><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></div><div className="detail-dashboard"><div className="detail-dashboard-top">OneERP <span>Overview</span></div><strong>Good morning, team</strong><div className="detail-kpis"><span><small>Open sales</small><b>128</b></span><span><small>Inventory status</small><b>94%</b></span><span><small>Tasks due</small><b>18</b></span></div></div></section><section className="inner-section"><p className="section-label">Capabilities</p><h2>Bring the important work together.</h2><div className="capability-grid">{solution.features.map((feature) => <article key={feature}><b>✓</b><h3>{feature}</h3><p>Keep this part of the operation visible and connected to the wider business workflow.</p></article>)}</div></section><section className="inner-section workflow-section"><p className="section-label">A connected workflow</p><h2>From the first step to a clearer outcome.</h2><div className="workflow-grid">{solution.workflow.map((step, index) => <div key={step}><b>{String(index + 1).padStart(2, "0")}</b><span>{step}</span></div>)}</div></section><section className="inner-section related-section"><p className="section-label">Relevant modules</p><h2>Explore the capabilities behind this solution.</h2><div className="related-links">{solution.modules.map((anchor) => { const module = moduleRecords.find((item) => item[2] === anchor); return module ? <a href={`/modules#${anchor}`} key={anchor}>{module[1]} →</a> : null; })}</div></section><section className="inner-section faq-page"><p className="section-label">Questions</p>{solution.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section><section className="inner-band"><div><p className="section-label">Ready to explore?</p><h2>Talk through your {solution.name.toLowerCase()} requirements.</h2></div><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></section></PageShell>;
+  return <PageShell eyebrow={solution.label} title={solution.title} intro={solution.description}><section className="inner-section solution-detail"><div className="solution-detail-intro"><p className="section-label">Built for {solution.name.toLowerCase()} teams</p><h2>{solution.lead}</h2><p>Connect the processes, information and people that keep your operation moving with a practical ERP foundation.</p><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></div><div className="detail-dashboard"><div className="detail-dashboard-top">OneERP <span>Overview</span></div><strong>Good morning, team</strong><div className="detail-kpis"><span><small>Open sales</small><b>128</b></span><span><small>Inventory status</small><b>94%</b></span><span><small>Tasks due</small><b>18</b></span></div></div></section><section className="inner-section"><p className="section-label">Capabilities</p><h2>Bring the important work together.</h2><div className="capability-grid">{solution.features.map((feature) => <article key={feature}><b>✓</b><h3>{feature}</h3><p>Keep this part of the operation visible and connected to the wider business workflow.</p></article>)}</div></section><section className="inner-section workflow-section"><p className="section-label">A connected workflow</p><h2>From the first step to a clearer outcome.</h2><SolutionWorkflow steps={solution.workflow} /></section><section className="inner-section faq-page"><p className="section-label">Questions</p>{solution.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section><section className="inner-band"><div><p className="section-label">Ready to explore?</p><h2>Talk through your {solution.name.toLowerCase()} requirements.</h2></div><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></section></PageShell>;
 }

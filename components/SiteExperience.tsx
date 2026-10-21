@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useContactEmail } from "@/lib/useContactEmail";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { moduleRecords, solutionRecords } from "@/lib/siteData";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
@@ -134,6 +136,9 @@ function LegacyHeader() {
 }
 
 export function Header() {
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
+  const solutionsActive = pathname === "/solutions" || pathname.startsWith("/solutions/");
+  const modulesActive = pathname === "/module" || pathname === "/modules";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -181,7 +186,7 @@ export function Header() {
       <nav className={`oneerp-nav-container ${mobileOpen ? "is-open" : ""}`} aria-label="Primary navigation">
         <ul className="oneerp-nav-list">
           <li className="oneerp-nav-item">
-            <a href="/" className="oneerp-nav-link" onClick={closeMenu}>
+            <a href="/" className="oneerp-nav-link" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenu}>
               Home
             </a>
           </li>
@@ -193,6 +198,7 @@ export function Header() {
               className={`oneerp-nav-trigger oneerp-solutions-trigger ${solutionsOpen ? "is-active" : ""}`}
               onClick={() => setSolutionsOpen(!solutionsOpen)}
               aria-expanded={solutionsOpen}
+              data-current={solutionsActive || undefined}
               aria-controls="solutions-dropdown"
             >
               <span>Solutions</span>
@@ -219,6 +225,7 @@ export function Header() {
                     key={solution.slug}
                     href={solution.path}
                     className="oneerp-dropdown-solution-item"
+                    aria-current={pathname === solution.path ? "page" : undefined}
                     onClick={closeMenu}
                     role="menuitem"
                   >
@@ -236,19 +243,19 @@ export function Header() {
           </li>
 
           <li className="oneerp-nav-item">
-            <a href="/module" className="oneerp-nav-link" onClick={closeMenu}>
+            <a href="/module" className="oneerp-nav-link" aria-current={modulesActive ? "page" : undefined} onClick={closeMenu}>
               Modules
             </a>
           </li>
 
           <li className="oneerp-nav-item">
-            <a href="/about" className="oneerp-nav-link" onClick={closeMenu}>
+            <a href="/about" className="oneerp-nav-link" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenu}>
               About
             </a>
           </li>
 
           <li className="oneerp-nav-item">
-            <a href="/contact" className="oneerp-nav-link" onClick={closeMenu}>
+            <a href="/contact" className="oneerp-nav-link" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenu}>
               Contact
             </a>
           </li>
@@ -268,7 +275,7 @@ export function SiteExperience({ mode }: { mode: Mode }) {
   const [industry, setIndustry] = useState(industries[0]);
   const [module, setModule] = useState<Module>(modules[0]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [contactSent, setContactSent] = useState(false);
+  const { send: sendContact, status: contactStatus } = useContactEmail();
 
   useEffect(() => {
     const link = rootRef.current?.querySelector<HTMLAnchorElement>(".industry-panel .button.ghost");
@@ -330,15 +337,17 @@ export function SiteExperience({ mode }: { mode: Mode }) {
     const data = new FormData(event.currentTarget);
     const enquiry = String(data.get("enquiryType") || "General enquiry");
     const subject = String(data.get("subject") || enquiry);
-    const body = [
-      `Enquiry type: ${enquiry}`,
-      `Name: ${String(data.get("name") || "")}`,
-      `Work email: ${String(data.get("email") || "")}`,
-      "",
-      String(data.get("message") || ""),
-    ].join("\n");
-    window.location.href = `mailto:info@oneerp.com?subject=${encodeURIComponent(`OneERP enquiry: ${subject}`)}&body=${encodeURIComponent(body)}`;
-    setContactSent(true);
+    void sendContact({
+      from_name: String(data.get("name") || ""),
+      from_email: String(data.get("email") || ""),
+      reply_to: String(data.get("email") || ""),
+      subject,
+      enquiry_type: enquiry,
+      message: String(data.get("message") || ""),
+      company: "",
+      phone: "",
+      solution: "Not specified",
+    });
   };
   return <main id="top" ref={rootRef}><Header />
     {mode !== "production" && <div className="preview-banner">Preview concept: <b>{mode === "command" ? "A — ERP Command Centre" : mode === "industry" ? "B — Industry First" : "C — Business Transformation"}</b><a href="/">View production homepage →</a></div>}
@@ -361,7 +370,7 @@ export function SiteExperience({ mode }: { mode: Mode }) {
     <section id="implementation" className="implementation section"><div><div className="section-label">06 — Implementation</div><h2>From requirements <em>to go-live.</em></h2><p>A considered approach that brings the right people, processes and technology together.</p></div><ol><li><b>01</b><h3>Assess</h3><p>Understand business objectives and operational priorities.</p></li><li><b>02</b><h3>Gather requirements</h3><p>Identify processes, challenges and the work that matters.</p></li><li><b>03</b><h3>Map &amp; implement</h3><p>Configure OneERP around your business workflows.</p></li><li><b>04</b><h3>Go live &amp; optimise</h3><p>Train teams, launch and continue improving together.</p></li></ol></section>
     <section className="faq section" aria-labelledby="faq-heading"><div className="section-heading"><div><div className="section-label">OneERP FAQ</div><h2 id="faq-heading">Frequently asked questions <em>about OneERP.</em></h2></div><p>Clear answers to common questions about the OneERP platform, modules and implementation approach.</p></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={openFaq === index} onToggle={(event) => setOpenFaq(event.currentTarget.open ? index : null)}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
     <section id="demo" className="cta"><div><p>Talk to our team about your current business processes, ERP requirements and the areas you want to connect.</p><a className="button light" href="#contact">More Details <span>→</span></a><small>Tell us what you need and the right OneERP team will follow up.</small></div><span className="cta-ring-hover" aria-hidden="true" /></section>
-    <footer><a className="back-to-top" href="#top" aria-label="Back to top">↑</a><div className="footer-main"><div className="footer-intro"><a className="brand" href="#top"><Logo footer /></a><p>OneERP is an ERP and business management solution that helps businesses connect their work in one platform.</p><a className="footer-phone" href="tel:+601120658521">⌕&nbsp;&nbsp;+60-1120658521</a></div><div className="footer-contact"><h3>Contact</h3><p><strong>Malaysia Office</strong></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off, Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Wilayah Persekutuan, Malaysia</p><a href="mailto:info@oneerp.com">✉&nbsp;&nbsp;info@oneerp.com</a></div><div><h3>Explore OneERP</h3><a href="#modules">ERP Modules</a><a href="#industries">Industries</a><a href="#implementation">Implementation</a><a href="#contact">More Details</a></div></div><div className="copyright">© {new Date().getFullYear()} OneERP. All rights reserved.</div></footer>
-    <section id="contact" className="contact-section section" aria-labelledby="contact-heading"><div className="contact-intro"><div className="section-label">Contact with us</div><h2 id="contact-heading">Have any queries?<em>Ask here!</em></h2><p>Our helpline is always open to receive any inquiry or feedback. Send us a message and the right OneERP team will get back to you as soon as we can.</p><a href="mailto:info@oneerp.com">info@oneerp.com</a></div><form className="contact-form" onSubmit={sendEnquiry}><label className="enquiry-field"><span className="field-label">What can we help you with? <b>*</b></span><select name="enquiryType" defaultValue="" required><option value="" disabled>Select enquiry type</option><option>Request a product demo</option><option>Pricing &amp; quotation</option><option>Product / ERP enquiry</option><option>Technical support</option><option>Partnership / business enquiry</option><option>General enquiry</option></select><small>Choose a category so we can direct your message faster.</small></label><div className="contact-form-row"><label><span className="field-label">Your name <b>*</b></span><input name="name" placeholder="e.g. Nur Hanis" autoComplete="name" required /></label><label><span className="field-label">Work email <b>*</b></span><input name="email" type="email" placeholder="name@company.com" autoComplete="email" required /></label></div><label><span className="field-label">Subject <b>*</b></span><input name="subject" autoComplete="off" required /></label><label><span className="field-label">Your message <i>(optional)</i></span><textarea name="message" rows={5} /></label><button className="button" type="submit">Open email to send <span>→</span></button>{contactSent && <p className="contact-success" role="status">Your email app should now be open with this enquiry filled in.</p>}</form></section>
+    <footer><div className="footer-main"><div className="footer-intro"><a className="brand" href="#top"><Logo footer /></a><p>OneERP is an ERP and business management solution that helps businesses connect their work in one platform.</p><a className="footer-phone" href="tel:+601120658521">⌕&nbsp;&nbsp;+60-1120658521</a></div><div className="footer-contact"><h3>Contact</h3><p><strong>Malaysia Office</strong></p><p>LMS Building Wisma LMS No.6, Jalan Abd. Rahman Idris, Off, Jalan Raja Muda Abdul Aziz, 50300 Kuala Lumpur, Wilayah Persekutuan, Malaysia</p><a href="mailto:info@oneerp.com">✉&nbsp;&nbsp;info@oneerp.com</a></div><div><h3>Explore OneERP</h3><a href="#modules">ERP Modules</a><a href="#industries">Industries</a><a href="#implementation">Implementation</a><a href="#contact">More Details</a></div></div><div className="copyright">© {new Date().getFullYear()} OneERP. All rights reserved.</div></footer>
+    <section id="contact" className="contact-section section" aria-labelledby="contact-heading"><div className="contact-intro"><div className="section-label">Contact with us</div><h2 id="contact-heading">Have any queries?<em>Ask here!</em></h2><p>Our helpline is always open to receive any inquiry or feedback. Send us a message and the right OneERP team will get back to you as soon as we can.</p><a href="mailto:info@oneerp.com">info@oneerp.com</a></div><form className="contact-form" onSubmit={sendEnquiry}><label className="enquiry-field"><span className="field-label">What can we help you with? <b>*</b></span><select name="enquiryType" defaultValue="" required><option value="" disabled>Select enquiry type</option><option>Request a product demo</option><option>Pricing &amp; quotation</option><option>Product / ERP enquiry</option><option>Technical support</option><option>Partnership / business enquiry</option><option>General enquiry</option></select><small>Choose a category so we can direct your message faster.</small></label><div className="contact-form-row"><label><span className="field-label">Your name <b>*</b></span><input name="name" placeholder="e.g. Nur Hanis" autoComplete="name" required /></label><label><span className="field-label">Work email <b>*</b></span><input name="email" type="email" placeholder="name@company.com" autoComplete="email" required /></label></div><label><span className="field-label">Subject <b>*</b></span><input name="subject" autoComplete="off" required /></label><label><span className="field-label">Your message <i>(optional)</i></span><textarea name="message" rows={5} /></label><button className="button" type="submit" disabled={contactStatus === "sending"} aria-busy={contactStatus === "sending"}>{contactStatus === "sending" ? "Sending..." : "Send enquiry"} <span aria-hidden="true">→</span></button>{contactStatus === "success" && <p className="contact-success" role="status">Thank you! Your enquiry has been sent to our team.</p>}{contactStatus === "error" && <p className="contact-error" role="alert">We could not send your enquiry. Please try again or email <a href="mailto:info@oneerp.com">info@oneerp.com</a>.</p>}</form></section>
   </main>;
 }

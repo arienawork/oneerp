@@ -488,6 +488,33 @@ main#top > #modules{display:none!important}
 .solutions-trigger{font-weight:400}
 main>footer,.inner-page>.inner-footer{background-image:none!important}
 
+.contact-form .button:disabled,.inner-form .button:disabled{opacity:.65;cursor:wait}
+.contact-error{color:#b91c1c;font-size:14px;line-height:1.6}
+.contact-error a{color:inherit;text-decoration:underline}
+
+/* Solution workflows advance through every process step in reading order. */
+.solution-workflow .solution-workflow-step{position:relative;transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.solution-workflow .solution-workflow-step.is-active{background:#fff0f1;border-color:#ef202c;box-shadow:0 6px 20px #ef202c14}
+.solution-workflow .solution-workflow-step.is-complete{background:#fff8f8;border-color:#f4a7ad}
+.solution-workflow .solution-workflow-step.is-active span{color:#c91524}
+.solution-workflow-progress{position:absolute;left:14px;right:14px;bottom:12px;height:3px;border-radius:999px;background:#ef202c;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.solution-workflow .is-active .solution-workflow-progress{animation:solution-workflow-fill 2.2s linear forwards}
+.solution-workflow .is-complete .solution-workflow-progress{transform:scaleX(1);opacity:.35}
+@keyframes solution-workflow-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.solution-workflow .solution-workflow-step{transition:none}.solution-workflow-progress{display:none;animation:none!important}}
+
+/* Follow the implementation steps in order once the timeline enters view. */
+.about-timeline li{position:relative;--step-delay:0s}
+.about-timeline li:nth-child(2){--step-delay:2s}
+.about-timeline li:nth-child(3){--step-delay:4s}
+.about-timeline li:nth-child(4){--step-delay:6s}
+.about-timeline li::before{content:"";position:absolute;top:-2px;left:0;width:100%;height:3px;background:#ff969c;box-shadow:0 0 12px #ff525a80;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.about-timeline.is-animating li{animation:implementation-step-highlight 8s linear var(--step-delay) infinite}
+.about-timeline.is-animating li::before{animation:implementation-step-progress 8s linear var(--step-delay) infinite}
+@keyframes implementation-step-progress{0%{transform:scaleX(0);opacity:1}23%,24.9%{transform:scaleX(1);opacity:1}25%,100%{transform:scaleX(0);opacity:0}}
+@keyframes implementation-step-highlight{0%,23%{background-color:#f0525a18}25%,100%{background-color:transparent}}
+@media(prefers-reduced-motion:reduce){.about-timeline.is-animating li,.about-timeline.is-animating li::before{animation:none}.about-timeline li::before{display:none}}
+
 /* About: scroll-led visual story using the supplied office, team and implementation imagery. */
 .about-page{background:#101014;color:#fff}.about-page>.oneerp-site-header{position:sticky;top:0;z-index:30}.about-parallax-content{background:#101014}.about-story-panel{height:155vh;padding:12px}.about-story-sticky{position:sticky;top:12px;height:calc(100vh - 24px);min-height:580px;overflow:hidden;border-radius:20px;isolation:isolate;background:#161518}.about-story-image,.about-story-shade{position:absolute;inset:0}.about-story-image{background-size:cover;background-repeat:no-repeat;will-change:transform}.about-story-shade{z-index:1;background:linear-gradient(90deg,rgba(11,11,14,.86) 0%,rgba(11,11,14,.58) 41%,rgba(11,11,14,.12) 78%,rgba(11,11,14,.2) 100%)}.about-story-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;width:min(730px,calc(100% - 88px));height:100%;padding-left:clamp(28px,8vw,128px)}.about-story-eyebrow{margin:0 0 22px;color:#ff7177;font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}.about-story-copy h1{max-width:720px;margin:0 0 25px;color:#fff;font-size:clamp(45px,6.5vw,94px);line-height:.95;letter-spacing:-.068em}.about-story-copy>p:not(.about-story-eyebrow){max-width:620px;margin:0;color:#f7f4f5;font-size:clamp(16px,1.45vw,21px);line-height:1.62}.about-story-action{align-self:flex-start;margin-top:31px;border-color:#ef202c;background:#ef202c}.about-story-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.about-story-points span{padding:9px 13px;border:1px solid #ffffff57;border-radius:999px;background:#16151866;color:#fff;font-size:13px;font-weight:700;backdrop-filter:blur(5px)}.about-story-panel-muted .about-story-image{opacity:.36;filter:grayscale(.18) saturate(.8)}.about-story-panel-muted .about-story-shade{background:linear-gradient(90deg,rgba(12,13,17,.91),rgba(12,13,17,.75) 62%,rgba(12,13,17,.67))}.about-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:850px;padding:0;margin:34px 0 0;list-style:none}.about-timeline li{min-width:0;padding-top:13px;border-top:2px solid #f0525a;display:grid;gap:9px}.about-timeline b{color:#ff8388;font:700 12px var(--mono)}.about-timeline strong{display:block;color:#fff;font-size:17px}.about-timeline span{display:block;margin-top:4px;color:#e2dfe0;font-size:12px;line-height:1.45}.about-page .inner-footer{margin-top:-12px}
 @media(max-width:800px){.about-story-panel{height:132vh;padding:8px}.about-story-sticky{top:8px;height:calc(100dvh - 16px);min-height:540px;border-radius:14px}.about-story-copy{width:min(100% - 40px,650px);padding-left:20px}.about-story-copy h1{font-size:clamp(43px,12vw,68px)}.about-story-shade{background:linear-gradient(90deg,rgba(11,11,14,.85),rgba(11,11,14,.46))}.about-timeline{grid-template-columns:1fr 1fr;max-width:500px}.about-story-panel-muted .about-story-shade{background:rgba(12,13,17,.78)}}
@@ -749,6 +776,17 @@ footer.inner-footer .back-to-top:hover,footer.inner-footer .back-to-top:focus-vi
   background: #f3f4f6;
 }
 
+.oneerp-nav-link[aria-current="page"],
+.oneerp-solutions-trigger[data-current="true"] {
+  color: #e61e2b;
+  background: #fff0f1;
+  font-weight: 600;
+}
+
+.oneerp-solutions-trigger[data-current="true"] .oneerp-nav-chevron {
+  color: currentColor;
+}
+
 /* Active or open state for Solutions trigger - exact match to user reference Image 2 (Solid RED Pill) */
 .oneerp-solutions-trigger.is-active,
 .oneerp-nav-item.is-open .oneerp-solutions-trigger {
@@ -896,6 +934,20 @@ footer.inner-footer .back-to-top:hover,footer.inner-footer .back-to-top:focus-vi
 .oneerp-dropdown-solution-item:hover .oneerp-dropdown-solution-arrow {
   transform: translateX(3px);
   color: #18181b;
+}
+
+.oneerp-dropdown-solution-item[aria-current="page"] {
+  background: #fff0f1;
+}
+
+.oneerp-dropdown-solution-item[aria-current="page"] .oneerp-dropdown-solution-title,
+.oneerp-dropdown-solution-item[aria-current="page"] .oneerp-dropdown-solution-arrow,
+.oneerp-dropdown-solution-item[aria-current="page"] .oneerp-dropdown-solution-icon {
+  color: #e61e2b;
+}
+
+.oneerp-dropdown-solution-item[aria-current="page"] .oneerp-dropdown-solution-icon {
+  background: #ffe0e3;
 }
 
 /* Header CTA button - exact match to user reference Image 1 (Solid Black Pill) */
