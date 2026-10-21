@@ -20,7 +20,25 @@ Open **Email Templates**, create a template, and copy its **Template ID**
 - **Reply To:** `{{reply_to}}` so replies reach the person who submitted the form.
 - **Subject:** `OneERP enquiry: {{subject}}`.
 
-Template body:
+### Recommended HTML notification template
+
+Use [emailjs-enquiry-template.html](./emailjs-enquiry-template.html) for a styled
+notification showing the client's actual message, contact details, enquiry
+type, solution, and a Reply to client button.
+
+1. Open `template_oneerp` in EmailJS, then open its HTML/code editor for the
+   template content.
+2. Replace the existing Auto-Reply content with the full HTML file and save.
+3. Set **To Email** to `hanisarienawork@gmail.com` as a fixed address.
+4. Set **Reply To** to `{{reply_to}}`, **From Email** to the service's default,
+   and **Subject** to `New OneERP enquiry: {{subject}}`.
+5. Submit a test through the live form and confirm the actual message and
+   sender details appear. Template-only changes do not require a Vercel deployment.
+
+This template is an internal enquiry notification. A separate acknowledgement
+to the client would need its own auto-reply template.
+
+Plain-text alternative:
 
 ```text
 Name: {{from_name}}
