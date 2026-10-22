@@ -6,6 +6,8 @@ import { useContactEmail } from "@/lib/useContactEmail";
 import { Header } from "@/components/SiteExperience";
 import { AboutParallaxContent } from "@/components/ui/text-parallax-content-scroll";
 import FlowArt, { FlowSection } from "@/components/ui/story-scroll";
+import SolutionsRiffle from "@/components/ui/solutions-riffle";
+import HoverStack from "@/components/ui/hover-stack";
 import { moduleRecords, solutionRecords, type SolutionRecord } from "@/lib/siteData";
 
 type PageKind = "solutions" | "modules" | "about" | "contact";
@@ -32,13 +34,13 @@ function DistributionSupplyChainGraphic() {
 function PageShell({ eyebrow, title, intro, tone = "", heroVisual, heroCta, children }: { eyebrow: string; title: string; intro: string; tone?: string; heroVisual?: React.ReactNode; heroCta?: React.ReactNode; children: React.ReactNode }) {
   const resolvedHeroVisual = heroVisual;
   const resolvedHeroCta = heroCta ?? (eyebrow === "Distribution ERP" ? <a className="button distribution-hero-cta solution-contact-cta" href="/contact?intent=demo&solution=distribution#enquiry-form">Contact us now!</a> : null);
-  const showBreadcrumb = tone !== "modules-page" && !eyebrow.endsWith("ERP");
+  const showBreadcrumb = tone !== "modules-page" && tone !== "solutions-overview" && !eyebrow.endsWith("ERP");
 
   return <main id="top" className={`inner-page ${tone} ${eyebrow.endsWith("ERP") ? "solution-page" : ""} ${eyebrow === "Distribution ERP" ? "distribution-page" : ""} ${eyebrow === "Manufacturing ERP" ? "manufacturing-page" : ""} ${eyebrow === "Retail ERP" ? "retail-page" : ""} ${eyebrow === "Agriculture ERP" ? "agriculture-page" : ""} ${eyebrow === "Education ERP" ? "education-page" : ""} ${eyebrow === "Healthcare ERP" ? "healthcare-page" : ""} ${eyebrow === "Nonprofit ERP" ? "nonprofit-page" : ""}`}><Header /><section className={`inner-hero ${resolvedHeroVisual ? "inner-hero-with-graphic" : ""}`}><div className={`inner-container ${resolvedHeroVisual ? "inner-hero-grid" : ""}`}><div>{showBreadcrumb && <a className="breadcrumbs" href="/">Home</a>}<p className="eyebrow">{eyebrow}</p><h1>{tone === "modules-page" ? <>Everything your business<br />needs. <em>Connected.</em></> : title}</h1><p className="inner-lead">{intro}</p>{resolvedHeroCta}</div>{resolvedHeroVisual}</div></section>{children}<Footer /></main>;
 }
 
 export function SolutionsOverview() {
-  return <PageShell eyebrow="OneERP solutions" title="ERP solutions built around your industry." intro="Explore connected business workflows shaped around the operational needs of manufacturing, distribution, retail, agriculture, education, healthcare and nonprofit teams."><section className="inner-section"><div className="solution-card-grid">{solutionRecords.map((solution) => <article className="solution-card" key={solution.slug}><p className="section-label">{solution.label}</p><h2>{solution.title}</h2><p>{solution.description}</p><ul>{solution.features.slice(0, 3).map((feature) => <li key={feature}>✓ {feature}</li>)}</ul><a className="text-link" href={solution.path}>More Details about {solution.label} →</a></article>)}</div></section><section className="inner-band"><div><p className="section-label">Need help choosing?</p><h2>Not sure which solution fits?</h2><p>Tell us how your teams work and we can discuss the right starting point.</p></div><a className="button" href="/contact">Talk to our team</a></section></PageShell>;
+  return <PageShell tone="solutions-overview" eyebrow="OneERP solutions" title="ERP solutions built around your industry." intro="Explore connected business workflows shaped around the operational needs of manufacturing, distribution, retail, agriculture, education, healthcare and nonprofit teams."><SolutionsRiffle /><section className="inner-band"><div><p className="section-label">Need help choosing?</p><h2>Not sure which solution fits?</h2><p>Tell us how your teams work, and we’ll help you find the right starting point.</p></div><a className="button" href="/contact">Talk to our team</a></section></PageShell>;
 }
 
 const moduleStoryData = [
@@ -240,18 +242,20 @@ export function ModulesPage() {
             aria-label={`OneERP ${module.label}`}
             style={{ backgroundColor: module.bg, color: module.color }}
           >
-            <div className="flex items-center justify-between">
+            <div className="module-header-row flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-[0.2em]">
                 {module.number} — OneERP {module.label}
               </p>
-              <span className="text-xs font-mono uppercase tracking-[0.15em] opacity-60">
-                Module {module.number} / 10
-              </span>
+              <div className="module-header-actions">
+                <span className="text-xs font-mono uppercase tracking-[0.15em] opacity-60">
+                  Module {module.number} / 10
+                </span>
+              </div>
             </div>
 
             <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
 
-            <div>
+            <div className="module-title-row">
               <h2 className="text-[clamp(2.75rem,8.5vw,9.5rem)] font-bold leading-[0.85] uppercase tracking-tight">
                 {module.titleLines.map((line, i) => (
                   <span key={i} className="block">
@@ -259,6 +263,9 @@ export function ModulesPage() {
                   </span>
                 ))}
               </h2>
+              <a href="/contact" className={`module-discuss-link ${module.ctaClass}`}>
+                Discuss this module
+              </a>
             </div>
 
             <hr className={`my-[2vw] border-none border-t ${module.hrClass}`} />
@@ -291,12 +298,6 @@ export function ModulesPage() {
               <p className="max-w-[50ch] text-[clamp(0.95rem,1.4vw,1.25rem)] font-normal leading-relaxed opacity-90">
                 {module.tagline}
               </p>
-              <a
-                href={`/contact?intent=demo&module=${module.anchor}#enquiry-form`}
-                className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-[0.14em] transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg ${module.ctaClass}`}
-              >
-                Discuss this module <span aria-hidden="true">→</span>
-              </a>
             </div>
           </FlowSection>
         ))}
@@ -362,5 +363,5 @@ function SolutionWorkflow({ steps }: { steps: string[] }) {
 }
 
 export function SolutionPage({ solution }: { solution: SolutionRecord }) {
-  return <PageShell eyebrow={solution.label} title={solution.title} intro={solution.description}><section className="inner-section solution-detail"><div className="solution-detail-intro"><p className="section-label">Built for {solution.name.toLowerCase()} teams</p><h2>{solution.lead}</h2><p>Connect the processes, information and people that keep your operation moving with a practical ERP foundation.</p><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></div><div className="detail-dashboard"><div className="detail-dashboard-top">OneERP <span>Overview</span></div><strong>Good morning, team</strong><div className="detail-kpis"><span><small>Open sales</small><b>128</b></span><span><small>Inventory status</small><b>94%</b></span><span><small>Tasks due</small><b>18</b></span></div></div></section><section className="inner-section"><p className="section-label">Capabilities</p><h2>Bring the important work together.</h2><div className="capability-grid">{solution.features.map((feature) => <article key={feature}><b>✓</b><h3>{feature}</h3><p>Keep this part of the operation visible and connected to the wider business workflow.</p></article>)}</div></section><section className="inner-section workflow-section"><p className="section-label">A connected workflow</p><h2>From the first step to a clearer outcome.</h2><SolutionWorkflow steps={solution.workflow} /></section><section className="inner-section faq-page"><p className="section-label">Questions</p>{solution.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section><section className="inner-band"><div><p className="section-label">Ready to explore?</p><h2>Talk through your {solution.name.toLowerCase()} requirements.</h2></div><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></section></PageShell>;
+  return <PageShell eyebrow={solution.label} title={solution.title} intro={solution.description}><section className="inner-section solution-detail"><div className="solution-detail-intro"><p className="section-label">Built for {solution.name.toLowerCase()} teams</p><h2>{solution.lead}</h2><p>Connect the processes, information and people that keep your operation moving with a practical ERP foundation.</p><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></div><div className="detail-dashboard"><div className="detail-dashboard-top">OneERP <span>Overview</span></div><strong>Good morning, team</strong><div className="detail-kpis"><span><small>Open sales</small><b>128</b></span><span><small>Inventory status</small><b>94%</b></span><span><small>Tasks due</small><b>18</b></span></div></div></section><section className="inner-section solution-capabilities"><p className="section-label">Capabilities</p><h2>Bring the important work together.</h2><HoverStack items={solution.features} /></section><section className="inner-section workflow-section"><p className="section-label">A connected workflow</p><h2>From the first step to a clearer outcome.</h2><SolutionWorkflow steps={solution.workflow} /></section><section className="inner-section faq-page"><p className="section-label">Questions</p>{solution.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section><section className="inner-band"><div><p className="section-label">Ready to explore?</p><h2>Talk through your {solution.name.toLowerCase()} requirements.</h2></div><a className="button solution-contact-cta" href={`/contact?intent=demo&solution=${solution.name.toLowerCase()}#enquiry-form`}>Contact us now!</a></section></PageShell>;
 }

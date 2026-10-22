@@ -130,7 +130,7 @@ function LegacyHeader() {
   return <header><a className="brand" href="#top" aria-label="OneERP home"><Logo /></a><button className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-nav" aria-label={open ? "Close menu" : "Open menu"}>{open ? "×" : "☰"}</button><nav id="primary-nav" className={open ? "open" : ""}>
     <a href="/" onClick={closeNavigation}>Home</a><div className="solutions-menu" ref={solutionsRef} onMouseEnter={() => setSolutionsOpen(true)} onMouseLeave={() => setSolutionsOpen(false)}>
       <button type="button" className="solutions-trigger" onClick={() => setSolutionsOpen(!solutionsOpen)} aria-expanded={solutionsOpen} aria-controls="solutions-dropdown">Solutions <span aria-hidden="true">⌄</span></button>
-      <div id="solutions-dropdown" className={`solutions-dropdown ${solutionsOpen ? "is-open" : ""}`}><a href="/#industries" onClick={closeNavigation}>View All Solutions <span aria-hidden="true">→</span></a>{solutionLinks.map((solution) => <a href={solution.path} onClick={closeNavigation} key={solution.slug}>{solution.label}<span aria-hidden="true">→</span></a>)}</div>
+    <div id="solutions-dropdown" className={`solutions-dropdown ${solutionsOpen ? "is-open" : ""}`}><a href="/solutions" onClick={closeNavigation}>View All Solutions <span aria-hidden="true">→</span></a>{solutionLinks.map((solution) => <a href={solution.path} onClick={closeNavigation} key={solution.slug}>{solution.label}<span aria-hidden="true">→</span></a>)}</div>
     </div>
     <a href="/module" onClick={closeNavigation}>Modules</a><a href="/about" onClick={closeNavigation}>About</a><a href="/contact" onClick={closeNavigation}>Contact</a><a className="button nav-cta" href="/contact?intent=demo#enquiry-form" onClick={closeNavigation}>Book a ERP Demo</a></nav></header>
 }
@@ -209,7 +209,7 @@ export function Header() {
 
             <div className={`oneerp-dropdown-panel ${solutionsOpen ? "is-open" : ""}`} role="menu">
               <a
-                href="/#industries"
+                href="/solutions"
                 className="oneerp-dropdown-view-all"
                 onClick={closeMenu}
                 role="menuitem"
