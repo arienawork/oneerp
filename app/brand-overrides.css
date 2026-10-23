@@ -224,9 +224,9 @@ main>section.case-study>*{position:relative;z-index:1}.case-study .metric-placeh
 .faq-list summary{cursor:pointer;color:#171719;font-size:15px;font-weight:800;line-height:1.4}
 .faq-list summary::marker{color:var(--forest)}
 .faq-list p{margin:12px 0 0;color:#3d4045;font-size:14px;line-height:1.6}
-.faq-list details:not([open]):hover{border-color:#e9232d;background:#e9232d;box-shadow:0 12px 24px #7112181f}
-.faq-list details:not([open]):hover summary,.faq-list details:not([open]):hover summary::marker{color:#fff}
-.faq-list details[open]{border-color:#e9232d88;box-shadow:0 12px 24px #71121812}
+.faq-list details:not([open]):hover{border-color:#e9232d;box-shadow:0 12px 24px #7112181f}
+.faq-list details[open]{border-color:#e9232d;background:#e9232d;box-shadow:0 12px 24px #71121812}
+.faq-list details[open] summary,.faq-list details[open] summary::marker,.faq-list details[open] p{color:#fff}
 @keyframes faq-question-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(4deg)}}
 
 /* Keep the final conversion message visible while retaining its red brand treatment. */
@@ -1011,7 +1011,7 @@ footer.inner-footer .back-to-top:hover,footer.inner-footer .back-to-top:focus-vi
 }
 
 /* Header CTA button - exact match to user reference Image 1 (Solid Black Pill) */
-.oneerp-header-cta {
+.oneerp-site-header .oneerp-nav-container .oneerp-header-cta {
   height: 42px;
   padding: 0 20px;
   border-radius: 12px;
@@ -1023,6 +1023,8 @@ footer.inner-footer .back-to-top:hover,footer.inner-footer .back-to-top:focus-vi
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  line-height: 1.2;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   transition: all 0.2s ease;

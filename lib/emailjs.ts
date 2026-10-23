@@ -19,5 +19,8 @@ export async function sendContactEmail(templateParams: Record<string, string>) {
     }),
   });
 
-  if (!response.ok) throw new Error("EmailJS did not accept the message.");
+  if (!response.ok) {
+    const detail = (await response.text()).trim();
+    throw new Error(detail || `EmailJS returned HTTP ${response.status}.`);
+  }
 }
